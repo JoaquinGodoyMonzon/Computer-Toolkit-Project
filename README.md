@@ -9,6 +9,8 @@ Using an Arduino UNO and multiple sensors, the system
 estimates bin fullness, monitors temperature and humidity,
 detects lid openings and identifies bin movement.
 
+Three LEDs indicate the current fullness status.
+
 An interactive Node-RED dashboard will display real-time
 measurements, statistics and configurable alerts, helping
 cleaning staff determine when a bin needs emptying.
@@ -29,18 +31,18 @@ Tier 2 — 20/20
 - [x] Ultrasonic distance measurement
 - [x] Bin fullness calculation
 - [x] Temperature and humidity measurement
-- [ ] Light-based lid detection
-- [ ] Tilt detection
-- [ ] LED indicators
-- [ ] Buzzer alerts
+- [x] Light-based lid detection
+- [x] Tilt detection
+- [x] LED indicators
 - [ ] Physical bin construction
+- [ ] Final sensor calibration
 
 ### Software and Dashboard
 
 - [x] Serial communication
 - [ ] Node-RED integration
 - [ ] Regex data validation
-- [ ] Raw analog and converted measurements
+- [x] Raw analog and converted measurements
 - [ ] Live gauges and charts
 - [ ] Basic statistics
 - [ ] Advanced statistics
@@ -64,4 +66,4 @@ Tier 2 — 20/20
 ## Sources and AI Assistance
 
 ChatGPT has been used for troubleshooting,
-practice code and wiring guidanceg.
+practice code and wiring guidance.
