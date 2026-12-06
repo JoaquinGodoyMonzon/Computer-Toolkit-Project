@@ -15,8 +15,13 @@ An interactive Node-RED dashboard will display real-time
 measurements, statistics and configurable alerts, helping
 cleaning staff determine when a bin needs emptying.
 
-The prototype will consist of a miniature cardboard bin
-measuring approximately 20 × 15 × 20 cm.
+The prototype will be constructed using a recycled
+cardboard box with the following dimensions:
+
+- Width: 18.5 cm
+- Height: 11 cm
+- Depth: 15 cm
+- Approximate capacity: 3.05 litres
 
 ## Target Tier
 
@@ -34,6 +39,7 @@ Tier 2 — 20/20
 - [x] Light-based lid detection
 - [x] Tilt detection
 - [x] LED indicators
+- [x] Cardboard box selection
 - [ ] Physical bin construction
 - [ ] Final sensor calibration
 
@@ -56,12 +62,17 @@ Tier 2 — 20/20
 
 - [x] Project concept
 - [ ] Tier 2 requirements verification
+- [x] Wiring documentation
 - [ ] Wiring diagram
 - [ ] Prototype photographs
 - [ ] Running instructions
 - [ ] Statistics explanation
 - [ ] Personal reflection
 - [ ] Sources and AI disclosure
+
+## Wiring Documentation
+
+[View wiring documentation](docs/wiring.md)
 
 ## Sources and AI Assistance
 
