@@ -251,12 +251,13 @@
         "checkall": "true",
         "repair": false,
         "outputs": 9,
-        "x": 290,
-        "y": 520,
+        "x": 590,
+        "y": 640,
         "wires": [
             [
                 "f0b0ee4bbde1632c",
-                "9909ec8b184b7753"
+                "9909ec8b184b7753",
+                "5313b3cdb0bf5314"
             ],
             [
                 "209c619c7ef7d8e8"
@@ -308,8 +309,8 @@
         "seg2": "80",
         "diff": false,
         "className": "",
-        "x": 930,
-        "y": 360,
+        "x": 870,
+        "y": 500,
         "wires": []
     },
     {
@@ -336,8 +337,8 @@
         "seg2": "35",
         "diff": false,
         "className": "",
-        "x": 960,
-        "y": 440,
+        "x": 900,
+        "y": 580,
         "wires": []
     },
     {
@@ -364,8 +365,8 @@
         "seg2": "80",
         "diff": false,
         "className": "",
-        "x": 940,
-        "y": 480,
+        "x": 880,
+        "y": 620,
         "wires": []
     },
     {
@@ -406,8 +407,8 @@
         "outputs": 1,
         "useDifferentColor": false,
         "className": "",
-        "x": 960,
-        "y": 320,
+        "x": 900,
+        "y": 460,
         "wires": [
             []
         ]
@@ -429,8 +430,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 950,
-        "y": 400,
+        "x": 890,
+        "y": 540,
         "wires": []
     },
     {
@@ -450,8 +451,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 950,
-        "y": 520,
+        "x": 890,
+        "y": 660,
         "wires": []
     },
     {
@@ -471,8 +472,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 970,
-        "y": 560,
+        "x": 910,
+        "y": 700,
         "wires": []
     },
     {
@@ -492,8 +493,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 950,
-        "y": 600,
+        "x": 890,
+        "y": 740,
         "wires": []
     },
     {
@@ -513,8 +514,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 950,
-        "y": 640,
+        "x": 890,
+        "y": 780,
         "wires": []
     },
     {
@@ -534,12 +535,105 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 950,
-        "y": 680,
+        "x": 890,
+        "y": 820,
         "wires": []
     },
     {
-        "id": "e9676989de8e3f74",
+        "id": "5313b3cdb0bf5314",
+        "type": "function",
+        "z": "e6287154284b1e56",
+        "name": "Fullness Statistics",
+        "func": "if (msg.payload === \"reset\") {\n    context.set(\"count\", 0);\n    context.set(\"total\", 0);\n    context.set(\"maximum\", 0);\n\n    return [\n        { payload: 0 },\n        { payload: 0 }\n    ];\n}\n\nlet fullness = msg.payload;\n\nif (typeof fullness !== \"number\" || !Number.isFinite(fullness) || fullness < 0 || fullness > 100) {\n    return null;\n}\n\nlet count = context.get(\"count\") || 0;\nlet total = context.get(\"total\") || 0;\nlet maximum = context.get(\"maximum\") || 0;\n\ncount++;\ntotal += fullness;\nmaximum = Math.max(maximum, fullness);\n\ncontext.set(\"count\", count);\ncontext.set(\"total\", total);\ncontext.set(\"maximum\", maximum);\n\nlet average = total / count;\n\nreturn [\n    { payload: Number(average.toFixed(2)) },\n    { payload: maximum }\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 420,
+        "wires": [
+            [
+                "0a99d656e7247ee0"
+            ],
+            [
+                "1d383d93de72efb1"
+            ]
+        ]
+    },
+    {
+        "id": "0a99d656e7247ee0",
+        "type": "ui_text",
+        "z": "e6287154284b1e56",
+        "group": "e61f4cef0fccb971",
+        "order": 10,
+        "width": "6",
+        "height": "1",
+        "name": "Average Fullness Display",
+        "label": "Average Fullness",
+        "format": "{{msg.payload}} %",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1230,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "1d383d93de72efb1",
+        "type": "ui_text",
+        "z": "e6287154284b1e56",
+        "group": "e61f4cef0fccb971",
+        "order": 11,
+        "width": "6",
+        "height": "1",
+        "name": "Maximum Fullness Display",
+        "label": "Maximum Fullness",
+        "format": "{{msg.payload}} %",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1240,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "ce28d10f6f721aa2",
+        "type": "ui_button",
+        "z": "e6287154284b1e56",
+        "name": "Statistics Reset Button",
+        "group": "e61f4cef0fccb971",
+        "order": 12,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "Reset Statistics",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "statistics",
+        "topicType": "str",
+        "x": 680,
+        "y": 400,
+        "wires": [
+            [
+                "5313b3cdb0bf5314"
+            ]
+        ]
+    },
+    {
+        "id": "333a59af7eb8947b",
         "type": "global-config",
         "env": [],
         "modules": {

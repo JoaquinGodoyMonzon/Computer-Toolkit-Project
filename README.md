@@ -12,9 +12,9 @@ detects lid openings and identifies bin movement.
 Three LEDs indicate the current fullness status.
 
 An interactive Node-RED dashboard displays real-time
-measurements and historical fullness data. Statistics
-and configurable alerts will help cleaning staff
-determine when a bin needs emptying.
+measurements, historical fullness data and statistics.
+Configurable alerts will help cleaning staff determine
+when a bin needs emptying.
 
 The prototype will be constructed using a recycled
 cardboard box with the following dimensions:
@@ -54,10 +54,12 @@ Tier 2 — 20/20
 - [x] Live sensor status displays
 - [x] Basic dashboard layout
 - [x] Node-RED flow export
+- [x] Basic statistics
+- [x] Average fullness calculation
+- [x] Maximum fullness calculation
+- [x] Statistics reset
 - [ ] Extended data validation
-- [ ] Basic statistics
 - [ ] Advanced statistics
-- [ ] Statistics reset
 - [ ] Two-way communication
 - [ ] Adjustable alert thresholds
 - [ ] Multiple dashboard pages
@@ -96,6 +98,28 @@ The dashboard currently displays:
 - Lid status
 - Bin status
 - LED status
+- Average fullness
+- Maximum fullness
+
+## Statistics
+
+### Average Fullness
+
+Calculates the sum of all valid fullness measurements
+divided by the number of measurements received.
+
+### Maximum Fullness
+
+Records the highest valid fullness measurement received.
+
+### Statistics Reset
+
+The dashboard includes a reset button that clears the
+stored statistics and restarts the calculations with
+the next valid measurement.
+
+Statistics are stored temporarily in Node-RED context
+and are not permanently saved.
 
 ## Sources and AI Assistance
 
