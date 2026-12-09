@@ -58,8 +58,11 @@ Tier 2 — 20/20
 - [x] Average fullness calculation
 - [x] Maximum fullness calculation
 - [x] Statistics reset
+- [x] Moving average calculation
+- [x] Initial filling rate implementation
+- [ ] Filling rate timing correction
+- [ ] Advanced statistics verification
 - [ ] Extended data validation
-- [ ] Advanced statistics
 - [ ] Two-way communication
 - [ ] Adjustable alert thresholds
 - [ ] Multiple dashboard pages
@@ -74,7 +77,7 @@ Tier 2 — 20/20
 - [ ] Wiring diagram
 - [ ] Prototype photographs
 - [ ] Running instructions
-- [ ] Statistics explanation
+- [x] Statistics explanation
 - [ ] Personal reflection
 - [ ] Sources and AI disclosure
 
@@ -100,6 +103,8 @@ The dashboard currently displays:
 - LED status
 - Average fullness
 - Maximum fullness
+- Moving average
+- Estimated filling rate
 
 ## Statistics
 
@@ -112,14 +117,42 @@ divided by the number of measurements received.
 
 Records the highest valid fullness measurement received.
 
+### Moving Average
+
+Calculates the average of the latest 10 valid fullness
+measurements, or fewer when insufficient readings exist.
+
+This helps reduce the effect of sudden fluctuations
+in ultrasonic sensor measurements.
+
+### Estimated Filling Rate
+
+Calculates the difference between the oldest and newest
+fullness measurements in the moving window, divided
+by the elapsed time in minutes.
+
+The result is expressed in percentage points per minute.
+
+A positive value indicates increasing fullness, while
+a negative value indicates decreasing fullness.
+
 ### Statistics Reset
 
-The dashboard includes a reset button that clears the
-stored statistics and restarts the calculations with
-the next valid measurement.
+The dashboard includes a reset button that clears all
+four stored statistics and restarts the calculations
+with the next valid measurement.
 
 Statistics are stored temporarily in Node-RED context
 and are not permanently saved.
+
+## Known Issues
+
+- Occasional delays between physical LED changes
+  and dashboard updates.
+- Irregular measurement arrival times can produce
+  unrealistically high estimated filling rates.
+- Fullness and lid detection thresholds require final
+  calibration after physical prototype construction.
 
 ## Sources and AI Assistance
 

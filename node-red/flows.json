@@ -257,7 +257,8 @@
             [
                 "f0b0ee4bbde1632c",
                 "9909ec8b184b7753",
-                "5313b3cdb0bf5314"
+                "5313b3cdb0bf5314",
+                "2b38ab7d3e5c80a2"
             ],
             [
                 "209c619c7ef7d8e8"
@@ -551,8 +552,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 890,
-        "y": 420,
+        "x": 910,
+        "y": 360,
         "wires": [
             [
                 "0a99d656e7247ee0"
@@ -579,8 +580,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 1230,
-        "y": 380,
+        "x": 1210,
+        "y": 260,
         "wires": []
     },
     {
@@ -600,8 +601,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 1240,
-        "y": 420,
+        "x": 1220,
+        "y": 300,
         "wires": []
     },
     {
@@ -624,16 +625,82 @@
         "payloadType": "str",
         "topic": "statistics",
         "topicType": "str",
-        "x": 680,
-        "y": 400,
+        "x": 660,
+        "y": 360,
         "wires": [
             [
-                "5313b3cdb0bf5314"
+                "5313b3cdb0bf5314",
+                "2b38ab7d3e5c80a2"
             ]
         ]
     },
     {
-        "id": "333a59af7eb8947b",
+        "id": "2b38ab7d3e5c80a2",
+        "type": "function",
+        "z": "e6287154284b1e56",
+        "name": "Advanced Statistics",
+        "func": "if (msg.payload === \"reset\") {\n    context.set(\"readings\", []);\n\n    return [\n        {payload: 0},\n        {payload: 0}\n    ];\n}\n\nlet fullness = msg.payload;\n\nif (typeof fullness !== \"number\" || !Number.isFinite(fullness) || fullness < 0 || fullness > 100) {\n    return null;\n}\n\nlet readings = context.get(\"readings\") || [];\n\nreadings.push({\n    value: fullness,\n    time: Date.now()\n});\n\nif (readings.length > 10) {\n    readings.shift();\n}\n\ncontext.set(\"readings\", readings);\n\nlet total = 0;\n\nfor (let reading of readings) {\n    total += reading.value;\n}\n\nlet movingAverage = total / readings.length;\n\nlet first = readings[0];\nlet last = readings[readings.length - 1];\n\nlet minutes = (last.time - first.time) / 60000;\n\nlet fillingRate = 0;\n\nif (minutes > 0) {\n    fillingRate = (last.value - first.value) / minutes;\n}\n\nreturn [\n    {payload: Number(movingAverage.toFixed(2))},\n    {payload: Number(fillingRate.toFixed(2))}\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 910,
+        "y": 420,
+        "wires": [
+            [
+                "2df488559776d0c3"
+            ],
+            [
+                "c4aa98d116fd6dc7"
+            ]
+        ]
+    },
+    {
+        "id": "2df488559776d0c3",
+        "type": "ui_text",
+        "z": "e6287154284b1e56",
+        "group": "e61f4cef0fccb971",
+        "order": 13,
+        "width": "6",
+        "height": "1",
+        "name": "Moving Average Display",
+        "label": "Moving Average (10 readings)",
+        "format": "{{msg.payload}} %",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1230,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "c4aa98d116fd6dc7",
+        "type": "ui_text",
+        "z": "e6287154284b1e56",
+        "group": "e61f4cef0fccb971",
+        "order": 14,
+        "width": "6",
+        "height": "1",
+        "name": "\tFilling Rate Display",
+        "label": "Estimated Filling Rate",
+        "format": "{{msg.payload}} pp/min",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1210,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "c5687ba4dde70c41",
         "type": "global-config",
         "env": [],
         "modules": {
