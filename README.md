@@ -13,8 +13,8 @@ Three LEDs indicate the current fullness status.
 
 An interactive Node-RED dashboard displays real-time
 measurements, historical fullness data and statistics.
-Configurable alerts will help cleaning staff determine
-when a bin needs emptying.
+Adjustable alert thresholds allow cleaning staff to
+determine when a bin needs emptying.
 
 The prototype will be constructed using a recycled
 cardboard box with the following dimensions:
@@ -60,11 +60,14 @@ Tier 2 — 20/20
 - [x] Statistics reset
 - [x] Moving average calculation
 - [x] Initial filling rate implementation
-- [ ] Filling rate timing correction
-- [ ] Advanced statistics verification
-- [ ] Extended data validation
-- [ ] Two-way communication
-- [ ] Adjustable alert thresholds
+- [x] Arduino measurement timestamps
+- [x] Filling rate timing correction
+- [x] Advanced statistics verification
+- [x] Extended data validation
+- [x] Two-way communication
+- [x] Adjustable alert thresholds
+- [x] Active threshold feedback
+- [x] Automatic slider synchronisation
 - [ ] Multiple dashboard pages
 - [ ] Custom HTML and CSS
 - [ ] Final system testing
@@ -79,7 +82,7 @@ Tier 2 — 20/20
 - [ ] Running instructions
 - [x] Statistics explanation
 - [ ] Personal reflection
-- [ ] Sources and AI disclosure
+- [x] Sources and AI disclosure
 
 ## Wiring Documentation
 
@@ -105,6 +108,10 @@ The dashboard currently displays:
 - Maximum fullness
 - Moving average
 - Estimated filling rate
+- Warning threshold slider
+- Full threshold slider
+- Active warning threshold
+- Active full threshold
 
 ## Statistics
 
@@ -131,6 +138,9 @@ Calculates the difference between the oldest and newest
 fullness measurements in the moving window, divided
 by the elapsed time in minutes.
 
+Arduino measurement timestamps are used instead of
+Node-RED message arrival times to improve accuracy.
+
 The result is expressed in percentage points per minute.
 
 A positive value indicates increasing fullness, while
@@ -145,12 +155,53 @@ with the next valid measurement.
 Statistics are stored temporarily in Node-RED context
 and are not permanently saved.
 
+## Two-Way Communication
+
+Arduino sends sensor measurements, LED status and active
+threshold settings to Node-RED through serial communication.
+
+Node-RED sends threshold adjustment commands back to
+Arduino through the same serial connection.
+
+### Adjustable Thresholds
+
+- Warning threshold: 10–60%
+- Full threshold: 65–100%
+- Default warning threshold: 50%
+- Default full threshold: 80%
+
+The separate dashboard slider ranges prevent conflicting
+threshold settings.
+
+The LEDs respond according to the active thresholds:
+
+- Green: below the warning threshold
+- Yellow: at or above the warning threshold but below the full threshold
+- Red: at or above the full threshold
+
+Arduino reports its active thresholds back to the dashboard.
+
+The sliders automatically synchronise with the reported
+threshold values, including after an Arduino restart.
+
+Threshold settings are temporarily stored and return
+to their defaults when Arduino restarts.
+
+## Data Validation
+
+Node-RED uses regular expressions and numerical range
+checks to validate incoming serial messages.
+
+Invalid message formats, incorrect units, out-of-range
+measurements and invalid status values are rejected.
+
 ## Known Issues
 
 - Occasional delays between physical LED changes
   and dashboard updates.
-- Irregular measurement arrival times can produce
-  unrealistically high estimated filling rates.
+- Historical chart updates can arrive in batches.
+- Fullness gauge colour boundaries remain fixed at
+  the original default thresholds.
 - Fullness and lid detection thresholds require final
   calibration after physical prototype construction.
 

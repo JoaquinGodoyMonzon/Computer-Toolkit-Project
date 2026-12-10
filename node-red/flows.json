@@ -178,7 +178,7 @@
         "type": "function",
         "z": "e6287154284b1e56",
         "name": "Validate Sensor Data",
-        "func": "let line = msg.payload.trim();\n\nlet match = line.match(/^(Distance|Fullness|Temperature|Humidity|Light level|Light percentage):\\s*(-?\\d+(?:\\.\\d+)?)\\s*(cm|%|C)?$/);\n\nif (match) {\n    msg.topic = match[1];\n    msg.payload = Number(match[2]);\n    return msg;\n}\n\nlet status = line.match(/^(Lid status|Bin status|LED status):\\s*(OPEN|CLOSED|UPRIGHT|TILTED|GREEN|YELLOW|RED)$/);\n\nif (status) {\n    msg.topic = status[1];\n    msg.payload = status[2];\n    return msg;\n}\n\nreturn null;",
+        "func": "if (typeof msg.payload !== \"string\") {\n    return null;\n}\n\nlet line = msg.payload.trim();\n\nlet fullness = line.match(/^Fullness:\\s*(\\d+(?:\\.\\d+)?)\\s*%\\s*Time:\\s*(\\d+)$/);\n\nif (fullness) {\n    let value = Number(fullness[1]);\n    let sampleTime = Number(fullness[2]);\n\n    if (value > 100 || sampleTime > 4294967295) {\n        return null;\n    }\n\n    msg.topic = \"Fullness\";\n    msg.payload = value;\n    msg.sampleTime = sampleTime;\n\n    return msg;\n}\n\nlet rules = [\n    {topic: \"Distance\", pattern: /^Distance:\\s*(\\d+(?:\\.\\d+)?)\\s*cm$/, min: 0, max: 520},\n    {topic: \"Temperature\", pattern: /^Temperature:\\s*(-?\\d+(?:\\.\\d+)?)\\s*C$/, min: 0, max: 50},\n    {topic: \"Humidity\", pattern: /^Humidity:\\s*(\\d+(?:\\.\\d+)?)\\s*%$/, min: 0, max: 100},\n    {topic: \"Light level\", pattern: /^Light level:\\s*(\\d+)$/, min: 0, max: 1023},\n    {topic: \"Light percentage\", pattern: /^Light percentage:\\s*(\\d+(?:\\.\\d+)?)\\s*%$/, min: 0, max: 100},\n    {topic: \"Warning threshold\", pattern: /^Warning threshold:\\s*(\\d+)$/, min: 10, max: 60},\n    {topic: \"Full threshold\", pattern: /^Full threshold:\\s*(\\d+)$/, min: 65, max: 100}\n];\n\nfor (let rule of rules) {\n    let match = line.match(rule.pattern);\n\n    if (match) {\n        let value = Number(match[1]);\n\n        if (value < rule.min || value > rule.max) {\n            return null;\n        }\n\n        msg.topic = rule.topic;\n        msg.payload = value;\n\n        return msg;\n    }\n}\n\nlet statusRules = [\n    {topic: \"Lid status\", pattern: /^Lid status:\\s*(OPEN|CLOSED)$/},\n    {topic: \"Bin status\", pattern: /^Bin status:\\s*(UPRIGHT|TILTED)$/},\n    {topic: \"LED status\", pattern: /^LED status:\\s*(GREEN|YELLOW|RED)$/}\n];\n\nfor (let rule of statusRules) {\n    let match = line.match(rule.pattern);\n\n    if (match) {\n        msg.topic = rule.topic;\n        msg.payload = match[1];\n\n        return msg;\n    }\n}\n\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -246,11 +246,21 @@
                 "t": "eq",
                 "v": "LED status",
                 "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "Warning threshold",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "Full threshold",
+                "vt": "str"
             }
         ],
         "checkall": "true",
         "repair": false,
-        "outputs": 9,
+        "outputs": 11,
         "x": 590,
         "y": 640,
         "wires": [
@@ -283,6 +293,14 @@
             ],
             [
                 "020b1973a6bac65a"
+            ],
+            [
+                "d7f533361c58176a",
+                "d5c4c5da09564136"
+            ],
+            [
+                "7cb580d0e8b63b22",
+                "ca42fb77859eac54"
             ]
         ]
     },
@@ -639,7 +657,7 @@
         "type": "function",
         "z": "e6287154284b1e56",
         "name": "Advanced Statistics",
-        "func": "if (msg.payload === \"reset\") {\n    context.set(\"readings\", []);\n\n    return [\n        {payload: 0},\n        {payload: 0}\n    ];\n}\n\nlet fullness = msg.payload;\n\nif (typeof fullness !== \"number\" || !Number.isFinite(fullness) || fullness < 0 || fullness > 100) {\n    return null;\n}\n\nlet readings = context.get(\"readings\") || [];\n\nreadings.push({\n    value: fullness,\n    time: Date.now()\n});\n\nif (readings.length > 10) {\n    readings.shift();\n}\n\ncontext.set(\"readings\", readings);\n\nlet total = 0;\n\nfor (let reading of readings) {\n    total += reading.value;\n}\n\nlet movingAverage = total / readings.length;\n\nlet first = readings[0];\nlet last = readings[readings.length - 1];\n\nlet minutes = (last.time - first.time) / 60000;\n\nlet fillingRate = 0;\n\nif (minutes > 0) {\n    fillingRate = (last.value - first.value) / minutes;\n}\n\nreturn [\n    {payload: Number(movingAverage.toFixed(2))},\n    {payload: Number(fillingRate.toFixed(2))}\n];",
+        "func": "if (msg.payload === \"reset\") {\n    context.set(\"readings\", []);\n\n    return [\n        {payload: 0},\n        {payload: 0}\n    ];\n}\n\nlet fullness = msg.payload;\nlet sampleTime = msg.sampleTime;\n\nif (typeof fullness !== \"number\" || !Number.isFinite(fullness) || fullness < 0 || fullness > 100) {\n    return null;\n}\n\nif (!Number.isFinite(sampleTime) || sampleTime < 0) {\n    return null;\n}\n\nlet readings = context.get(\"readings\") || [];\n\nif (readings.length > 0 && sampleTime <= readings[readings.length - 1].time) {\n    readings = [];\n}\n\nreadings.push({\n    value: fullness,\n    time: sampleTime\n});\n\nif (readings.length > 10) {\n    readings.shift();\n}\n\ncontext.set(\"readings\", readings);\n\nlet total = 0;\n\nfor (let reading of readings) {\n    total += reading.value;\n}\n\nlet movingAverage = total / readings.length;\n\nlet first = readings[0];\nlet last = readings[readings.length - 1];\n\nlet minutes = (last.time - first.time) / 60000;\n\nlet fillingRate = 0;\n\nif (minutes > 0) {\n    fillingRate = (last.value - first.value) / minutes;\n}\n\nreturn [\n    {payload: Number(movingAverage.toFixed(2))},\n    {payload: Number(fillingRate.toFixed(2))}\n];",
         "outputs": 2,
         "timeout": 0,
         "noerr": 0,
@@ -700,7 +718,153 @@
         "wires": []
     },
     {
-        "id": "c5687ba4dde70c41",
+        "id": "31fdcd9e0840f936",
+        "type": "serial out",
+        "z": "e6287154284b1e56",
+        "name": "Arduino Output",
+        "serial": "8b348bb92d0fc48c",
+        "x": 1320,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "d5c4c5da09564136",
+        "type": "ui_slider",
+        "z": "e6287154284b1e56",
+        "name": "Warning Threshold Slider",
+        "label": "Warning Threshold (%)",
+        "tooltip": "",
+        "group": "e61f4cef0fccb971",
+        "order": 15,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "10",
+        "max": "60",
+        "step": 1,
+        "className": "",
+        "x": 730,
+        "y": 1000,
+        "wires": [
+            [
+                "bd0b9d4faaec24b7"
+            ]
+        ]
+    },
+    {
+        "id": "ca42fb77859eac54",
+        "type": "ui_slider",
+        "z": "e6287154284b1e56",
+        "name": "Full Threshold Slider",
+        "label": "Full Threshold (%)",
+        "tooltip": "",
+        "group": "e61f4cef0fccb971",
+        "order": 16,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "65",
+        "max": "100",
+        "step": 1,
+        "className": "",
+        "x": 720,
+        "y": 1080,
+        "wires": [
+            [
+                "6d44630173d4c46c"
+            ]
+        ]
+    },
+    {
+        "id": "bd0b9d4faaec24b7",
+        "type": "function",
+        "z": "e6287154284b1e56",
+        "name": "Set Warning Threshold",
+        "func": "let threshold = Number(msg.payload);\n\nif (!Number.isInteger(threshold) || threshold < 10 || threshold > 60) {\n    return null;\n}\n\nmsg.payload = \"WARNING:\" + threshold + \"\\n\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1020,
+        "y": 1000,
+        "wires": [
+            [
+                "31fdcd9e0840f936"
+            ]
+        ]
+    },
+    {
+        "id": "6d44630173d4c46c",
+        "type": "function",
+        "z": "e6287154284b1e56",
+        "name": "Set Full Threshold",
+        "func": "let threshold = Number(msg.payload);\n\nif (!Number.isInteger(threshold) || threshold < 65 || threshold > 100) {\n    return null;\n}\n\nmsg.payload = \"FULL:\" + threshold + \"\\n\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1030,
+        "y": 1080,
+        "wires": [
+            [
+                "31fdcd9e0840f936"
+            ]
+        ]
+    },
+    {
+        "id": "d7f533361c58176a",
+        "type": "ui_text",
+        "z": "e6287154284b1e56",
+        "group": "e61f4cef0fccb971",
+        "order": 17,
+        "width": "6",
+        "height": "1",
+        "name": "Warning Threshold Display",
+        "label": "Active Warning Threshold",
+        "format": "{{msg.payload}} %",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 920,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "7cb580d0e8b63b22",
+        "type": "ui_text",
+        "z": "e6287154284b1e56",
+        "group": "e61f4cef0fccb971",
+        "order": 18,
+        "width": "6",
+        "height": "1",
+        "name": "Full Threshold Display",
+        "label": "Active Full Threshold",
+        "format": "{{msg.payload}} %",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 900,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "0be95ce37363c006",
         "type": "global-config",
         "env": [],
         "modules": {

@@ -1,4 +1,4 @@
-<#include <DHT.h>
+#include <DHT.h>
 
 const int trigPin = 9;
 const int echoPin = 10;
@@ -14,8 +14,9 @@ const float emptyDistance = 20.0;
 const float fullDistance = 3.0;
 
 const int lightThreshold = 250;
-const int warningThreshold = 50;
-const int fullThreshold = 80;
+
+int warningThreshold = 50;
+int fullThreshold = 80;
 
 DHT dht(dhtPin, DHT11);
 
@@ -30,6 +31,7 @@ void setup() {
   pinMode(redLed, OUTPUT);
 
   Serial.begin(9600);
+  Serial.setTimeout(100);
   dht.begin();
 
   Serial.println("Testing green LED");
@@ -51,6 +53,31 @@ void setup() {
 }
 
 void loop() {
+  if (Serial.available() > 0) {
+    String command = Serial.readStringUntil('\n');
+    command.trim();
+
+    if (command.startsWith("WARNING:")) {
+      String value = command.substring(8);
+      int threshold = value.toInt();
+
+      if (value == String(threshold) &&
+          threshold >= 0 && threshold < fullThreshold) {
+        warningThreshold = threshold;
+      }
+    }
+
+    if (command.startsWith("FULL:")) {
+      String value = command.substring(5);
+      int threshold = value.toInt();
+
+      if (value == String(threshold) &&
+          threshold > warningThreshold && threshold <= 100) {
+        fullThreshold = threshold;
+      }
+    }
+  }
+
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
 
@@ -59,6 +86,7 @@ void loop() {
   digitalWrite(trigPin, LOW);
 
   long duration = pulseIn(echoPin, HIGH, 30000);
+  unsigned long measurementTime = millis();
 
   float temperature = dht.readTemperature();
   float humidity = dht.readHumidity();
@@ -100,7 +128,8 @@ void loop() {
 
     Serial.print("Fullness: ");
     Serial.print(fullness);
-    Serial.println(" %");
+    Serial.print(" % Time: ");
+    Serial.println(measurementTime);
   } else {
     digitalWrite(greenLed, LOW);
     digitalWrite(yellowLed, LOW);
@@ -142,6 +171,12 @@ void loop() {
   } else {
     Serial.println("UPRIGHT");
   }
+
+  Serial.print("Warning threshold: ");
+  Serial.println(warningThreshold);
+
+  Serial.print("Full threshold: ");
+  Serial.println(fullThreshold);
 
   Serial.println("--------------------");
 
