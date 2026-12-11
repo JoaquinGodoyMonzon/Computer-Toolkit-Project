@@ -39,7 +39,7 @@
         "id": "6071c1029c7a4032",
         "type": "ui_base",
         "theme": {
-            "name": "theme-light",
+            "name": "theme-custom",
             "lightTheme": {
                 "default": "#0094CE",
                 "baseColor": "#0094CE",
@@ -49,57 +49,59 @@
             },
             "darkTheme": {
                 "default": "#097479",
-                "baseColor": "#097479",
+                "baseColor": "#2e8b57",
                 "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": false
+                "edited": true,
+                "reset": false
             },
             "customTheme": {
-                "name": "Untitled Theme 1",
+                "name": "Trashtalk Theme ",
                 "default": "#4B7930",
-                "baseColor": "#4B7930",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                "baseColor": "#57dba1",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "reset": false
             },
             "themeState": {
                 "base-color": {
-                    "default": "#0094CE",
-                    "value": "#0094CE",
-                    "edited": false
+                    "default": "#4B7930",
+                    "value": "#57dba1",
+                    "edited": true
                 },
                 "page-titlebar-backgroundColor": {
-                    "value": "#0094CE",
-                    "edited": false
+                    "value": "#205c43",
+                    "edited": true
                 },
                 "page-backgroundColor": {
-                    "value": "#fafafa",
-                    "edited": false
+                    "value": "#101c19",
+                    "edited": true
                 },
                 "page-sidebar-backgroundColor": {
-                    "value": "#ffffff",
-                    "edited": false
+                    "value": "#1c2d27",
+                    "edited": true
                 },
                 "group-textColor": {
-                    "value": "#1bbfff",
-                    "edited": false
+                    "value": "#57dba1",
+                    "edited": true
                 },
                 "group-borderColor": {
-                    "value": "#ffffff",
-                    "edited": false
+                    "value": "#30483d",
+                    "edited": true
                 },
                 "group-backgroundColor": {
-                    "value": "#ffffff",
-                    "edited": false
+                    "value": "#1c2d27",
+                    "edited": true
                 },
                 "widget-textColor": {
-                    "value": "#111111",
-                    "edited": false
+                    "value": "#e5f1eb",
+                    "edited": true
                 },
                 "widget-backgroundColor": {
-                    "value": "#0094ce",
-                    "edited": false
+                    "value": "#2e8b57",
+                    "edited": true
                 },
                 "widget-borderColor": {
-                    "value": "#ffffff",
-                    "edited": false
+                    "value": "#1c2d27",
+                    "edited": true
                 },
                 "base-font": {
                     "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
@@ -138,6 +140,37 @@
         "name": "Bin Monitoring",
         "tab": "f669532421537a59",
         "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ca0b262d5f56cbd3",
+        "type": "ui_tab",
+        "name": "Analytics & Controls",
+        "icon": "assessment",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "af3b7832449aade1",
+        "type": "ui_group",
+        "name": "Fullness Statistics",
+        "tab": "ca0b262d5f56cbd3",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c37b88bdc85ceab3",
+        "type": "ui_group",
+        "name": "Alert Controls",
+        "tab": "ca0b262d5f56cbd3",
+        "order": 2,
         "disp": true,
         "width": "12",
         "collapse": false,
@@ -310,7 +343,7 @@
         "z": "e6287154284b1e56",
         "name": "",
         "group": "e61f4cef0fccb971",
-        "order": 1,
+        "order": 2,
         "width": "4",
         "height": "4",
         "gtype": "gage",
@@ -320,9 +353,9 @@
         "min": 0,
         "max": "100",
         "colors": [
-            "#00b500",
-            "#e6e600",
-            "#ca3838"
+            "#57dba1",
+            "#57dba1",
+            "#57dba1"
         ],
         "seg1": "50",
         "seg2": "80",
@@ -338,7 +371,7 @@
         "z": "e6287154284b1e56",
         "name": "Temperature Gauge",
         "group": "e61f4cef0fccb971",
-        "order": 2,
+        "order": 3,
         "width": "4",
         "height": "4",
         "gtype": "gage",
@@ -366,7 +399,7 @@
         "z": "e6287154284b1e56",
         "name": "Humidity Gauge",
         "group": "e61f4cef0fccb971",
-        "order": 3,
+        "order": 4,
         "width": "4",
         "height": "4",
         "gtype": "gage",
@@ -394,9 +427,9 @@
         "z": "e6287154284b1e56",
         "name": "Fullness History Chart",
         "group": "e61f4cef0fccb971",
-        "order": 4,
+        "order": 5,
         "width": "12",
-        "height": "15",
+        "height": "4",
         "label": "Fullness Over Time",
         "chartType": "line",
         "legend": "false",
@@ -437,7 +470,7 @@
         "type": "ui_text",
         "z": "e6287154284b1e56",
         "group": "e61f4cef0fccb971",
-        "order": 5,
+        "order": 6,
         "width": "6",
         "height": "1",
         "name": "Distance Display",
@@ -458,7 +491,7 @@
         "type": "ui_text",
         "z": "e6287154284b1e56",
         "group": "e61f4cef0fccb971",
-        "order": 6,
+        "order": 7,
         "width": "6",
         "height": "1",
         "name": "Raw Light Display",
@@ -479,7 +512,7 @@
         "type": "ui_text",
         "z": "e6287154284b1e56",
         "group": "e61f4cef0fccb971",
-        "order": 7,
+        "order": 8,
         "width": "6",
         "height": "1",
         "name": "Light Percentage Display",
@@ -500,7 +533,7 @@
         "type": "ui_text",
         "z": "e6287154284b1e56",
         "group": "e61f4cef0fccb971",
-        "order": 8,
+        "order": 9,
         "width": "6",
         "height": "1",
         "name": "Lid Status Display",
@@ -521,7 +554,7 @@
         "type": "ui_text",
         "z": "e6287154284b1e56",
         "group": "e61f4cef0fccb971",
-        "order": 9,
+        "order": 10,
         "width": "6",
         "height": "1",
         "name": "Bin Status Display",
@@ -542,7 +575,7 @@
         "type": "ui_text",
         "z": "e6287154284b1e56",
         "group": "e61f4cef0fccb971",
-        "order": 10,
+        "order": 11,
         "width": "6",
         "height": "1",
         "name": "LED Status Display",
@@ -585,8 +618,8 @@
         "id": "0a99d656e7247ee0",
         "type": "ui_text",
         "z": "e6287154284b1e56",
-        "group": "e61f4cef0fccb971",
-        "order": 10,
+        "group": "af3b7832449aade1",
+        "order": 2,
         "width": "6",
         "height": "1",
         "name": "Average Fullness Display",
@@ -606,8 +639,8 @@
         "id": "1d383d93de72efb1",
         "type": "ui_text",
         "z": "e6287154284b1e56",
-        "group": "e61f4cef0fccb971",
-        "order": 11,
+        "group": "af3b7832449aade1",
+        "order": 3,
         "width": "6",
         "height": "1",
         "name": "Maximum Fullness Display",
@@ -628,9 +661,9 @@
         "type": "ui_button",
         "z": "e6287154284b1e56",
         "name": "Statistics Reset Button",
-        "group": "e61f4cef0fccb971",
-        "order": 12,
-        "width": "6",
+        "group": "af3b7832449aade1",
+        "order": 6,
+        "width": "12",
         "height": "1",
         "passthru": false,
         "label": "Reset Statistics",
@@ -679,8 +712,8 @@
         "id": "2df488559776d0c3",
         "type": "ui_text",
         "z": "e6287154284b1e56",
-        "group": "e61f4cef0fccb971",
-        "order": 13,
+        "group": "af3b7832449aade1",
+        "order": 4,
         "width": "6",
         "height": "1",
         "name": "Moving Average Display",
@@ -700,8 +733,8 @@
         "id": "c4aa98d116fd6dc7",
         "type": "ui_text",
         "z": "e6287154284b1e56",
-        "group": "e61f4cef0fccb971",
-        "order": 14,
+        "group": "af3b7832449aade1",
+        "order": 5,
         "width": "6",
         "height": "1",
         "name": "\tFilling Rate Display",
@@ -734,9 +767,9 @@
         "name": "Warning Threshold Slider",
         "label": "Warning Threshold (%)",
         "tooltip": "",
-        "group": "e61f4cef0fccb971",
-        "order": 15,
-        "width": "6",
+        "group": "c37b88bdc85ceab3",
+        "order": 1,
+        "width": "12",
         "height": "1",
         "passthru": false,
         "outs": "end",
@@ -761,9 +794,9 @@
         "name": "Full Threshold Slider",
         "label": "Full Threshold (%)",
         "tooltip": "",
-        "group": "e61f4cef0fccb971",
-        "order": 16,
-        "width": "6",
+        "group": "c37b88bdc85ceab3",
+        "order": 2,
+        "width": "12",
         "height": "1",
         "passthru": false,
         "outs": "end",
@@ -825,8 +858,8 @@
         "id": "d7f533361c58176a",
         "type": "ui_text",
         "z": "e6287154284b1e56",
-        "group": "e61f4cef0fccb971",
-        "order": 17,
+        "group": "c37b88bdc85ceab3",
+        "order": 3,
         "width": "6",
         "height": "1",
         "name": "Warning Threshold Display",
@@ -846,8 +879,8 @@
         "id": "7cb580d0e8b63b22",
         "type": "ui_text",
         "z": "e6287154284b1e56",
-        "group": "e61f4cef0fccb971",
-        "order": 18,
+        "group": "c37b88bdc85ceab3",
+        "order": 4,
         "width": "6",
         "height": "1",
         "name": "Full Threshold Display",
@@ -864,7 +897,49 @@
         "wires": []
     },
     {
-        "id": "0be95ce37363c006",
+        "id": "23ec0f9952371e22",
+        "type": "ui_template",
+        "z": "e6287154284b1e56",
+        "group": "e61f4cef0fccb971",
+        "name": "TrashTalk Banner",
+        "order": 1,
+        "width": "12",
+        "height": "2",
+        "format": "<style>\n    .trashtalk-banner {\n        background: linear-gradient(120deg, #102e25, #205c43) !important;\n        padding: 16px 22px;\n        border-radius: 12px;\n        display: flex;\n        align-items: center;\n        gap: 18px;\n        font-family: Arial, sans-serif;\n    }\n\n    .trashtalk-banner * {\n        background: transparent !important;\n    }\n\n    .trashtalk-icon {\n        font-size: 42px;\n        color: #6ee7a8 !important;\n    }\n\n    .trashtalk-title {\n        font-size: 30px;\n        font-weight: bold;\n        color: #ffffff !important;\n        letter-spacing: 1px;\n    }\n\n    .trashtalk-subtitle {\n        font-size: 11px;\n        letter-spacing: 2px;\n        color: #a7d7bd !important;\n        margin-top: 5px;\n    }\n</style>\n\n<div class=\"trashtalk-banner\">\n    <div class=\"trashtalk-icon\">&#9851;</div>\n    <div>\n        <div class=\"trashtalk-title\">TrashTalk</div>\n        <div class=\"trashtalk-subtitle\">\n            THE BIN THAT SPEAKS DATA\n        </div>\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 350,
+        "y": 960,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "deb329651f2e4607",
+        "type": "ui_template",
+        "z": "e6287154284b1e56",
+        "group": "af3b7832449aade1",
+        "name": "TrashTalk Analytics Banner",
+        "order": 1,
+        "width": "12",
+        "height": "2",
+        "format": "<style>\n    .trashtalk-analytics {\n        background: linear-gradient(120deg, #102e25, #205c43) !important;\n        padding: 16px 22px;\n        border-radius: 12px;\n        display: flex;\n        align-items: center;\n        gap: 18px;\n        font-family: Arial, sans-serif;\n    }\n\n    .trashtalk-analytics * {\n        background: transparent !important;\n    }\n\n    .analytics-icon {\n        font-size: 42px;\n        color: #6ee7a8 !important;\n    }\n\n    .analytics-title {\n        font-size: 30px;\n        font-weight: bold;\n        color: #ffffff !important;\n        letter-spacing: 1px;\n    }\n\n    .analytics-subtitle {\n        font-size: 11px;\n        letter-spacing: 2px;\n        color: #a7d7bd !important;\n        margin-top: 5px;\n    }\n</style>\n\n<div class=\"trashtalk-analytics\">\n    <div class=\"analytics-icon\">&#9851;</div>\n    <div>\n        <div class=\"analytics-title\">TrashTalk</div>\n        <div class=\"analytics-subtitle\">\n            ANALYTICS &amp; CONTROLS\n        </div>\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 380,
+        "y": 1040,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5d74dd3adb42f433",
         "type": "global-config",
         "env": [],
         "modules": {

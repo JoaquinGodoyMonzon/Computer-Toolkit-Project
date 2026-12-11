@@ -1,5 +1,7 @@
 # TrashTalk — Smart Waste Management System
 
+*The Bin That Speaks Data*
+
 ## Project Concept
 
 TrashTalk is a smart trash bin designed to help cleaning
@@ -68,8 +70,13 @@ Tier 2 — 20/20
 - [x] Adjustable alert thresholds
 - [x] Active threshold feedback
 - [x] Automatic slider synchronisation
-- [ ] Multiple dashboard pages
-- [ ] Custom HTML and CSS
+- [x] Multiple dashboard pages
+- [x] Custom HTML and CSS
+- [x] Custom dashboard theme
+- [x] TrashTalk dashboard branding
+- [x] Improved dashboard layout
+- [x] Fullness gauge colour configuration
+- [ ] Dashboard timing troubleshooting
 - [ ] Final system testing
 
 ### Documentation
@@ -79,7 +86,7 @@ Tier 2 — 20/20
 - [x] Wiring documentation
 - [ ] Wiring diagram
 - [ ] Prototype photographs
-- [ ] Running instructions
+- [x] Running instructions
 - [x] Statistics explanation
 - [ ] Personal reflection
 - [x] Sources and AI disclosure
@@ -92,7 +99,13 @@ Tier 2 — 20/20
 
 [View Node-RED flow](node-red/flows.json)
 
-The dashboard currently displays:
+The dashboard uses a custom forest-green theme inspired
+by environmental sustainability.
+
+Custom HTML and CSS templates provide consistent
+TrashTalk branding across both dashboard pages.
+
+### Page 1 — Live Monitoring
 
 - Bin fullness gauge
 - Temperature gauge
@@ -104,10 +117,19 @@ The dashboard currently displays:
 - Lid status
 - Bin status
 - LED status
+
+### Page 2 — Analytics & Controls
+
+#### Fullness Statistics
+
 - Average fullness
 - Maximum fullness
 - Moving average
 - Estimated filling rate
+- Statistics reset button
+
+#### Alert Controls
+
 - Warning threshold slider
 - Full threshold slider
 - Active warning threshold
@@ -187,6 +209,12 @@ threshold values, including after an Arduino restart.
 Threshold settings are temporarily stored and return
 to their defaults when Arduino restarts.
 
+The fullness gauge uses a consistent colour to avoid
+misleading warnings when thresholds are adjusted.
+
+The LED status display reports the actual alert status
+determined by Arduino.
+
 ## Data Validation
 
 Node-RED uses regular expressions and numerical range
@@ -195,13 +223,146 @@ checks to validate incoming serial messages.
 Invalid message formats, incorrect units, out-of-range
 measurements and invalid status values are rejected.
 
+## Running Instructions
+
+### Software Requirements
+
+- Arduino IDE
+- Node.js and npm
+- Node-RED
+- Node-RED Dashboard 3.6.6
+- Node-RED Serial Port 2.0.3
+- Adafruit DHT Sensor Library
+- Adafruit Unified Sensor Library
+
+### 1. Arduino Setup
+
+Connect the sensors and LEDs according to the wiring
+documentation.
+
+Open the Arduino sketch located at:
+
+`Trashtalk/Trashtalk.ino`
+
+Install the required Arduino libraries using the
+Arduino IDE Library Manager.
+
+Connect the Arduino UNO using a USB cable.
+
+Select Arduino UNO as the board and select the
+appropriate serial port.
+
+Compile and upload the sketch.
+
+Close the Arduino Serial Monitor before starting
+Node-RED to prevent serial port conflicts.
+
+### 2. Node-RED Installation
+
+Install Node.js and npm if they are not already installed.
+
+Open Command Prompt and install Node-RED:
+
+```
+npm install -g node-red
+```
+
+Start Node-RED once to initialise its user directory:
+
+```
+node-red
+```
+
+Stop Node-RED using Ctrl+C.
+
+Navigate to the Node-RED user directory on Windows:
+
+```
+cd %USERPROFILE%\.node-red
+```
+
+Install the required packages:
+
+```
+npm install node-red-dashboard@3.6.6
+npm install node-red-node-serialport@2.0.3
+```
+
+The original Node-RED Dashboard package is used for
+compatibility with the course environment.
+
+### 3. Import the Node-RED Flow
+
+Start Node-RED:
+
+```
+node-red
+```
+
+Open the Node-RED editor in a web browser:
+
+`http://localhost:1880`
+
+Open the Import menu and select the repository file:
+
+`node-red/flows.json`
+
+Import the flow into a clean Node-RED workspace to
+avoid duplicate nodes.
+
+Open the Arduino Input node and configure the serial
+connection using the correct Arduino port.
+
+The development computer uses COM3, but this may
+differ on other computers.
+
+Serial communication settings:
+
+- Baud rate: 9600
+- Data bits: 8
+- Parity: None
+- Stop bits: 1
+- Input format: ASCII string
+- Message separator: newline character
+
+The Arduino Input and Arduino Output nodes must use
+the same serial configuration.
+
+Click Deploy.
+
+### 4. Open the Dashboard
+
+Open the following address:
+
+`http://localhost:1880/ui`
+
+Use the navigation menu to switch between Live Monitoring
+and Analytics & Controls.
+
+Keep Node-RED running and Arduino connected while
+using the dashboard.
+
+### 5. Using TrashTalk
+
+The Live Monitoring page displays the latest sensor
+measurements and bin status.
+
+The Analytics & Controls page displays fullness
+statistics and allows users to adjust alert thresholds.
+
+The active threshold displays confirm the settings
+currently used by Arduino.
+
+The Reset Statistics button clears all four statistics
+without restarting Arduino.
+
 ## Known Issues
 
 - Occasional delays between physical LED changes
   and dashboard updates.
 - Historical chart updates can arrive in batches.
-- Fullness gauge colour boundaries remain fixed at
-  the original default thresholds.
+- The redesigned dashboard requires final verification
+  with live Arduino measurements.
 - Fullness and lid detection thresholds require final
   calibration after physical prototype construction.
 
