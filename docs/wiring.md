@@ -34,7 +34,7 @@ Measures temperature and relative humidity.
 
 ## LDR Light Sensor
 
-Detects lid openings based on light intensity.
+Detects lid openings based on relative light intensity.
 
 | Component | Connection |
 |---|---|
@@ -43,6 +43,10 @@ Detects lid openings based on light intensity.
 | 10kΩ resistor | A0 to GND |
 
 The LDR and resistor form a voltage divider.
+
+Arduino converts the analog voltage into a 10-bit digital value between 0 and 1023.
+
+The relative light percentage is calculated by dividing the raw value by 1023 and multiplying by 100. This is a relative measurement, not a measurement in lux.
 
 ## SW-520D Tilt Switch
 
@@ -59,16 +63,17 @@ The Arduino uses its internal pull-up resistor.
 
 Display the estimated fullness of the bin.
 
-| LED | Arduino Pin | Fullness |
+| LED | Arduino Pin | Default Fullness Range |
 |---|---|---|
 | Green | D7 | Below 50% |
 | Yellow | D5 | 50% to below 80% |
 | Red | D6 | 80% and above |
 
-Each LED uses a series resistor to limit current.
-The short legs are connected to GND.
+Each LED uses a series resistor to limit current. The long leg connects to the corresponding Arduino output through the resistor. The short leg connects to GND.
 
-The green LED is connected directly to Arduino GND.
+The green LED is connected directly to Arduino GND on its ground side.
+
+The fullness thresholds can be adjusted through the Node-RED dashboard.
 
 ## Arduino Pin Overview
 
@@ -90,10 +95,13 @@ The green LED is connected directly to Arduino GND.
 | Empty distance | 20 cm |
 | Full distance | 3 cm |
 | Light threshold | 250 |
-| Warning threshold | 50% |
-| Full threshold | 80% |
+| Default warning threshold | 50% |
+| Default full threshold | 80% |
+| Adjustable warning threshold | 10–60% |
+| Adjustable full threshold | 65–100% |
 | Serial baud rate | 9600 |
 | Measurement interval | 2 seconds |
 
-Calibration values will be verified after the
-physical prototype is constructed.
+The measurement interval is managed using millis().
+
+Calibration values will be verified after the physical prototype is constructed.

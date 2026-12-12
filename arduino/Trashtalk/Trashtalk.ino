@@ -18,6 +18,9 @@ const int lightThreshold = 250;
 int warningThreshold = 50;
 int fullThreshold = 80;
 
+const unsigned long measurementInterval = 2000;
+unsigned long lastMeasurement = 0;
+
 DHT dht(dhtPin, DHT11);
 
 void setup() {
@@ -34,6 +37,21 @@ void setup() {
   Serial.setTimeout(100);
   dht.begin();
 
+  testLEDs();
+}
+
+void loop() {
+  handleCommands();
+
+  unsigned long currentTime = millis();
+
+  if (currentTime - lastMeasurement >= measurementInterval) {
+    lastMeasurement = currentTime;
+    sendSensorData();
+  }
+}
+
+void testLEDs() {
   Serial.println("Testing green LED");
   digitalWrite(greenLed, HIGH);
   delay(2000);
@@ -52,7 +70,7 @@ void setup() {
   Serial.println("LED test completed");
 }
 
-void loop() {
+void handleCommands() {
   if (Serial.available() > 0) {
     String command = Serial.readStringUntil('\n');
     command.trim();
@@ -62,7 +80,8 @@ void loop() {
       int threshold = value.toInt();
 
       if (value == String(threshold) &&
-          threshold >= 0 && threshold < fullThreshold) {
+          threshold >= 10 && threshold <= 60 &&
+          threshold < fullThreshold) {
         warningThreshold = threshold;
       }
     }
@@ -72,12 +91,15 @@ void loop() {
       int threshold = value.toInt();
 
       if (value == String(threshold) &&
-          threshold > warningThreshold && threshold <= 100) {
+          threshold >= 65 && threshold <= 100 &&
+          threshold > warningThreshold) {
         fullThreshold = threshold;
       }
     }
   }
+}
 
+float measureDistance() {
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
 
@@ -85,42 +107,52 @@ void loop() {
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
 
-  long duration = pulseIn(echoPin, HIGH, 30000);
+  unsigned long duration = pulseIn(echoPin, HIGH, 30000);
+
+  if (duration == 0) {
+    return -1;
+  }
+
+  return duration * 0.0343 / 2;
+}
+
+float calculateFullness(float distance) {
+  float fullness = (emptyDistance - distance) /
+                   (emptyDistance - fullDistance) * 100;
+
+  return constrain(fullness, 0.0, 100.0);
+}
+
+void updateLEDs(float fullness) {
+  if (fullness < warningThreshold) {
+    digitalWrite(greenLed, HIGH);
+    digitalWrite(yellowLed, LOW);
+    digitalWrite(redLed, LOW);
+
+    Serial.println("LED status: GREEN");
+  } else if (fullness < fullThreshold) {
+    digitalWrite(greenLed, LOW);
+    digitalWrite(yellowLed, HIGH);
+    digitalWrite(redLed, LOW);
+
+    Serial.println("LED status: YELLOW");
+  } else {
+    digitalWrite(greenLed, LOW);
+    digitalWrite(yellowLed, LOW);
+    digitalWrite(redLed, HIGH);
+
+    Serial.println("LED status: RED");
+  }
+}
+
+void sendFullnessData() {
+  float distance = measureDistance();
   unsigned long measurementTime = millis();
 
-  float temperature = dht.readTemperature();
-  float humidity = dht.readHumidity();
+  if (distance >= 0) {
+    float fullness = calculateFullness(distance);
 
-  int lightLevel = analogRead(ldrPin);
-  float lightPercentage = lightLevel / 1023.0 * 100;
-
-  bool lidOpen = lightLevel >= lightThreshold;
-  bool binTilted = digitalRead(tiltPin) == HIGH;
-
-  if (duration > 0) {
-    float distance = duration * 0.0343 / 2;
-
-    float fullness = (emptyDistance - distance) /
-                     (emptyDistance - fullDistance) * 100;
-
-    fullness = constrain(fullness, 0.0, 100.0);
-
-    if (fullness < warningThreshold) {
-      digitalWrite(greenLed, HIGH);
-      digitalWrite(yellowLed, LOW);
-      digitalWrite(redLed, LOW);
-      Serial.println("LED status: GREEN");
-    } else if (fullness < fullThreshold) {
-      digitalWrite(greenLed, LOW);
-      digitalWrite(yellowLed, HIGH);
-      digitalWrite(redLed, LOW);
-      Serial.println("LED status: YELLOW");
-    } else {
-      digitalWrite(greenLed, LOW);
-      digitalWrite(yellowLed, LOW);
-      digitalWrite(redLed, HIGH);
-      Serial.println("LED status: RED");
-    }
+    updateLEDs(fullness);
 
     Serial.print("Distance: ");
     Serial.print(distance);
@@ -134,8 +166,14 @@ void loop() {
     digitalWrite(greenLed, LOW);
     digitalWrite(yellowLed, LOW);
     digitalWrite(redLed, LOW);
+
     Serial.println("No echo detected");
   }
+}
+
+void sendClimateData() {
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
 
   if (isnan(temperature) || isnan(humidity)) {
     Serial.println("DHT11 reading failed");
@@ -148,6 +186,13 @@ void loop() {
     Serial.print(humidity);
     Serial.println(" %");
   }
+}
+
+void sendLightData() {
+  int lightLevel = analogRead(ldrPin);
+  float lightPercentage = lightLevel / 1023.0 * 100;
+
+  bool lidOpen = lightLevel >= lightThreshold;
 
   Serial.print("Light level: ");
   Serial.println(lightLevel);
@@ -163,6 +208,10 @@ void loop() {
   } else {
     Serial.println("CLOSED");
   }
+}
+
+void sendTiltData() {
+  bool binTilted = digitalRead(tiltPin) == HIGH;
 
   Serial.print("Bin status: ");
 
@@ -171,14 +220,22 @@ void loop() {
   } else {
     Serial.println("UPRIGHT");
   }
+}
 
+void sendThresholdData() {
   Serial.print("Warning threshold: ");
   Serial.println(warningThreshold);
 
   Serial.print("Full threshold: ");
   Serial.println(fullThreshold);
+}
+
+void sendSensorData() {
+  sendFullnessData();
+  sendClimateData();
+  sendLightData();
+  sendTiltData();
+  sendThresholdData();
 
   Serial.println("--------------------");
-
-  delay(2000);
 }
