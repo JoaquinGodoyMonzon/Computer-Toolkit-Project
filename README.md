@@ -4,20 +4,11 @@
 
 ## Project Concept
 
-TrashTalk is a smart trash bin designed to help cleaning staff manage waste more efficiently.
+TrashTalk is a smart trash bin designed to help cleaning staff manage waste more efficiently. Using an Arduino UNO and four input components, the system estimates bin fullness, monitors temperature and humidity, detects lid openings and identifies changes in bin orientation.
 
-Using an Arduino UNO and multiple sensors, the system estimates bin fullness, monitors temperature and humidity, detects lid openings and identifies bin movement.
+Three LEDs indicate the current fullness status. An interactive Node-RED dashboard displays measurements, historical data and statistics. Adjustable alert thresholds help cleaning staff decide when a bin needs emptying.
 
-Three LEDs indicate the current fullness status.
-
-An interactive Node-RED dashboard displays real-time measurements, historical fullness data and statistics. Adjustable alert thresholds allow cleaning staff to determine when a bin needs emptying.
-
-The prototype will be constructed using a recycled cardboard box with the following dimensions:
-
-- Width: 18.5 cm
-- Height: 11 cm
-- Depth: 15 cm
-- Approximate external volume: 3.05 litres
+The planned prototype uses a recycled cardboard box measuring 18.5 × 11 × 15 cm, with an approximate external volume of 3.05 litres.
 
 ## Target Tier
 
@@ -27,42 +18,38 @@ Tier 2 — Maximum 20/20
 
 ### Tier 1
 
-- [x] Clear and creative project concept
+- [x] Clear creative concept, target users and purpose
 - [x] At least two different sensors
-- [x] At least one physical output reacting to sensor measurements
+- [x] Physical output reacting to sensor measurements
 - [x] Arduino serial communication
-- [x] Node-RED data validation and malformed message rejection
+- [x] Node-RED validation and malformed message rejection
 - [x] Live display of every sensor
-- [x] At least one historical chart
-- [x] At least one gauge or level indicator
+- [x] Historical chart
+- [x] Gauge or level indicator
 - [x] At least two live statistics
-- [x] Dashboard threshold alert
+- [x] Dashboard threshold alert (simulation tested)
 - [x] Raw analog and converted measurements displayed together
-- [x] Explanation of analog conversion
+- [x] Analog conversion explanation
 - [ ] Structured and commented Arduino code
 
 ### Tier 2
 
 - [x] At least three input components
 - [x] Additional input component not used in class: SW-520D tilt switch
-- [x] At least two dashboard controls affecting Arduino
-- [x] Adjustable thresholds through the dashboard
-- [x] At least two advanced statistics
+- [x] Two dashboard controls affecting Arduino
+- [x] Adjustable alert thresholds
+- [x] Two advanced statistics
 - [x] Statistics reset functionality
-- [x] At least two dashboard pages with different purposes
-- [x] Custom HTML and CSS matching the project concept
-- [ ] Final verification of all Tier 1 and Tier 2 requirements
-
-The implemented features require final verification with the completed physical prototype.
+- [x] Two dashboard pages with different purposes
+- [x] Custom HTML and CSS matching the concept
+- [ ] Final live verification of all requirements
 
 ## Development Checklist
 
 ### Hardware
 
-- [x] Arduino setup
-- [x] Breadboard power distribution
-- [x] Ultrasonic distance measurement
-- [x] Bin fullness calculation
+- [x] Arduino setup and breadboard power distribution
+- [x] Ultrasonic distance and fullness calculation
 - [x] Temperature and humidity measurement
 - [x] Light-based lid detection
 - [x] Tilt detection
@@ -73,76 +60,53 @@ The implemented features require final verification with the completed physical 
 
 ### Software and Dashboard
 
-- [x] Serial communication
-- [x] Node-RED integration
-- [x] Basic regex data validation
+- [x] Serial communication and Node-RED integration
+- [x] Regex validation and sensor routing
 - [x] Raw analog and converted measurements
-- [x] Live gauges and charts
-- [x] Live sensor status displays
-- [x] Basic dashboard layout
-- [x] Node-RED flow export
-- [x] Basic statistics
-- [x] Average fullness calculation
-- [x] Maximum fullness calculation
+- [x] Live gauges, chart and status displays
+- [x] Average and maximum fullness
+- [x] Moving average and estimated filling rate
 - [x] Statistics reset
-- [x] Moving average calculation
-- [x] Initial filling rate implementation
-- [x] Arduino measurement timestamps
-- [x] Filling rate timing correction
-- [x] Advanced statistics verification
-- [x] Extended data validation
-- [x] Two-way communication
-- [x] Adjustable alert thresholds
-- [x] Active threshold feedback
-- [x] Automatic slider synchronisation
+- [x] Arduino measurement timestamps and filling rate timing correction
+- [x] Two-way communication and adjustable thresholds
+- [x] Active threshold feedback and slider synchronisation
 - [x] Multiple dashboard pages
-- [x] Custom HTML and CSS
-- [x] Custom dashboard theme
-- [x] TrashTalk dashboard branding
-- [x] Improved dashboard layout
-- [x] Fullness gauge colour configuration
-- [x] Arduino code restructuring into functions
+- [x] Custom HTML, CSS, theme and branding
+- [x] Arduino restructuring into functions
 - [x] Measurement scheduling using millis()
-- [x] Successful Arduino code compilation
+- [x] Successful sketch compilation
 - [x] Dynamic colour-changing dashboard alert
-- [x] Simulated testing of all three alert states
+- [x] Simulated testing of three alert states
 - [x] Invalid LED status rejection test
+- [x] Updated Node-RED flow export
 - [ ] Arduino code comments
-- [ ] Upload and verification of restructured Arduino sketch
+- [ ] Upload and verify restructured sketch
 - [ ] Dashboard timing troubleshooting
 - [ ] Final system testing
 
-### Documentation
+### Documentation and Submission
 
-- [x] Project concept
-- [x] Assignment requirements checklist
-- [x] Wiring documentation
-- [x] Visual wiring diagram
-- [x] Arduino repository folder restructuring
+- [x] Project concept and tier checklist
+- [x] Arduino repository restructuring
+- [x] Wiring documentation and visual diagram
 - [x] Node-RED dependencies documentation
 - [x] Running instructions
-- [x] Statistics explanation
-- [x] Serial communication documentation
-- [ ] Prototype photographs
+- [x] Statistics and serial communication explanations
+- [ ] At least two real prototype photographs
 - [ ] Personal reflection
 - [ ] Final sources and AI disclosure review
-
-### Submission and Presentation
-
-- [ ] Final physical prototype verification
-- [ ] Demo video recording
-- [ ] Demo video submission
+- [ ] Demo video recording and submission
 - [ ] GitHub repository submission
 - [ ] Live presentation
 
 ## Repository Structure
 
 - `arduino/Trashtalk/Trashtalk.ino` — Arduino sketch
-- `node-red/flows.json` — Exported Node-RED flow
-- `node-red/dependencies.md` — Additional Node-RED packages
 - `docs/wiring.md` — Wiring documentation
 - `docs/wiring-diagram.drawio` — Editable wiring diagram
-- `docs/diagram.png` — Exported wiring diagram
+- `docs/wiring-diagram.png` — Exported wiring diagram
+- `node-red/flows.json` — Exported Node-RED flow
+- `node-red/dependencies.md` — Additional Node-RED packages
 - `README.md` — Project documentation
 
 ## Wiring Documentation
@@ -153,79 +117,41 @@ The implemented features require final verification with the completed physical 
 
 ### Wiring Diagram
 
-![TrashTalk Wiring Diagram](docs/diagram.png)
+![TrashTalk Wiring Diagram](docs/wiring-diagram.png)
 
 ## Sensor Measurements and Conversions
 
 ### Ultrasonic Distance and Fullness
 
-The HC-SR04 measures the time required for an ultrasonic signal to travel to an object and return.
-
-Distance is calculated using the measured duration and the speed of sound.
-
-The measured distance is converted into an estimated fullness percentage using the empty and full calibration distances.
+The HC-SR04 measures the round-trip travel time of an ultrasonic signal. Distance in centimetres is calculated by multiplying the duration in microseconds by 0.0343 and dividing by two.
 
 Fullness (%) = (Empty distance - Measured distance) / (Empty distance - Full distance) × 100
 
-The result is limited to values between 0% and 100%.
-
-This measurement estimates fullness based on the height of the waste rather than its exact volume.
+The result is limited to 0–100%. This estimates waste height rather than exact waste volume. The provisional empty and full distances are 20 cm and 3 cm respectively and require final calibration.
 
 ### Temperature and Humidity
 
-The DHT11 measures temperature in degrees Celsius and relative humidity as a percentage.
-
-These measurements provide additional information about the conditions inside the bin.
+The DHT11 measures temperature in degrees Celsius and relative humidity as a percentage, providing information about conditions inside the bin.
 
 ### Light Measurement
 
-The LDR and a 10kΩ resistor form a voltage divider connected to Arduino analog input A0.
-
-Arduino uses a 10-bit analog-to-digital converter, producing raw values between 0 and 1023.
+The LDR and 10kΩ resistor form a voltage divider connected to A0. Arduino uses a 10-bit analog-to-digital converter with 1024 possible values, from 0 to 1023.
 
 Relative light percentage = Raw light value / 1023 × 100
 
-Both the raw value and converted percentage are displayed on the dashboard.
-
-The percentage represents a relative analog measurement rather than an absolute light measurement in lux.
-
-A configurable value in the Arduino sketch determines whether the lid is considered open or closed.
+Both values appear on the dashboard. This percentage represents relative analog voltage, not absolute light intensity in lux. The provisional raw threshold of 250 determines the OPEN or CLOSED lid status and requires calibration.
 
 ### Tilt Detection
 
-The SW-520D tilt switch is connected to digital pin D3 using the Arduino internal pull-up resistor.
-
-The digital reading is converted into an UPRIGHT or TILTED status.
-
-This indicates changes in bin orientation, which may help identify handling or possible emptying events.
+The SW-520D connects to D3 using the internal pull-up resistor. Its digital reading is converted into UPRIGHT or TILTED status, indicating handling or possible emptying events.
 
 ## Arduino Code Structure
 
-The Arduino sketch is organised into separate functions responsible for specific tasks.
+The sketch separates initialisation, command handling, ultrasonic measurements, fullness calculation, LED control and sensor data transmission into functions.
 
-| Function | Purpose |
-|---|---|
-| setup() | Initialises pins, sensors and serial communication |
-| loop() | Processes commands and schedules measurements |
-| testLEDs() | Tests the three LEDs during startup |
-| handleCommands() | Receives and validates threshold commands |
-| measureDistance() | Measures ultrasonic distance |
-| calculateFullness() | Converts distance into fullness |
-| updateLEDs() | Controls the fullness indicators |
-| sendFullnessData() | Sends distance and fullness measurements |
-| sendClimateData() | Sends temperature and humidity |
-| sendLightData() | Sends light measurements and lid status |
-| sendTiltData() | Sends bin orientation |
-| sendThresholdData() | Reports active threshold settings |
-| sendSensorData() | Calls the measurement and transmission functions |
+The main measurement interval uses millis() instead of a blocking two-second delay, allowing commands to be processed between measurements. Short blocking operations remain during sensor readings, serial command reception and the startup LED test.
 
-The main measurement interval is managed using millis() instead of a blocking two-second delay.
-
-This allows incoming dashboard commands to be processed between measurements.
-
-Short blocking operations remain during sensor readings, serial command reception and the startup LED test.
-
-The restructured sketch has been compiled successfully but requires final hardware verification.
+The restructured sketch has compiled successfully but still requires hardware verification and explanatory comments.
 
 ## Node-RED Dashboard
 
@@ -233,49 +159,30 @@ The restructured sketch has been compiled successfully but requires final hardwa
 
 [View Node-RED dependencies](node-red/dependencies.md)
 
-The dashboard uses a custom forest-green theme inspired by environmental sustainability.
-
-Custom HTML and CSS templates provide consistent TrashTalk branding across both dashboard pages.
+The dashboard uses a custom forest-green theme inspired by environmental sustainability. Custom HTML and CSS templates provide consistent TrashTalk branding.
 
 ### Page 1 — Live Monitoring
 
-Provides an overview of the current bin conditions.
-
 - TrashTalk branding banner
 - Dynamic fullness alert
-- Bin fullness gauge
-- Temperature gauge
-- Humidity gauge
+- Bin fullness, temperature and humidity gauges
 - Fullness history chart
 - Ultrasonic distance
-- Raw light level
-- Light percentage
-- Lid status
-- Bin status
-- LED status
+- Raw light level and relative light percentage
+- Lid, bin and LED statuses
 
 ### Page 2 — Analytics & Controls
-
-Provides historical statistics and adjustable alert settings.
-
-#### Fullness Statistics
 
 - Average fullness
 - Maximum fullness
 - Moving average
 - Estimated filling rate
 - Statistics reset button
-
-#### Alert Controls
-
 - Warning threshold slider
 - Full threshold slider
-- Active warning threshold
-- Active full threshold
+- Active warning and full threshold displays
 
 ### Dynamic Fullness Alert
-
-The dashboard displays a colour-changing alert based on the LED status reported by Arduino.
 
 | Status | Colour | Dashboard Message |
 |---|---|---|
@@ -283,57 +190,35 @@ The dashboard displays a colour-changing alert based on the LED status reported 
 | YELLOW | Yellow | WARNING - ALMOST FULL |
 | RED | Red | ALERT - EMPTY BIN NOW |
 
-The alert is positioned directly below the TrashTalk banner to make the current bin status immediately visible.
-
-The alert follows the active Arduino thresholds rather than using separate hardcoded dashboard thresholds.
-
-All three alert states have been successfully tested using simulated serial messages.
+The alert appears below the TrashTalk banner and follows the LED status reported by Arduino rather than separate dashboard thresholds. All three states have been tested using simulated serial messages.
 
 ## Statistics
 
 ### Average Fullness
 
-Calculates the sum of all valid fullness measurements divided by the number of measurements received.
-
-This helps cleaning staff understand the typical fullness of the bin during the monitoring period.
+The sum of valid fullness measurements divided by the number of measurements received. Helps staff understand typical fullness during the monitoring period.
 
 ### Maximum Fullness
 
-Records the highest valid fullness measurement received.
-
-This helps identify whether the bin has reached a high fullness level during the monitoring period.
+The highest valid fullness measurement received. Helps identify peak fullness during the monitoring period.
 
 ### Moving Average
 
-Calculates the average of the latest 10 valid fullness measurements, or fewer when insufficient readings exist.
-
-This helps reduce the effect of sudden fluctuations in ultrasonic sensor measurements and provides a smoother indication of recent fullness.
+The average of the latest 10 valid measurements, or fewer if insufficient readings exist. Reduces the influence of sudden fluctuations and provides a smoother indication of recent fullness.
 
 ### Estimated Filling Rate
 
-Calculates the difference between the oldest and newest fullness measurements in the moving window, divided by the elapsed time in minutes.
+The difference between the oldest and newest fullness measurements in the moving window divided by elapsed time in minutes. Arduino measurement timestamps are used instead of Node-RED arrival times.
 
-Arduino measurement timestamps are used instead of Node-RED message arrival times to improve accuracy.
-
-The result is expressed in percentage points per minute.
-
-A positive value indicates increasing fullness, while a negative value indicates decreasing fullness.
-
-This helps cleaning staff identify bins that are filling quickly and may require earlier attention.
+The result is expressed in percentage points per minute. Positive values indicate increasing fullness and negative values indicate decreasing fullness. This helps identify bins that may require earlier attention.
 
 ### Statistics Reset
 
-The dashboard includes a reset button that clears all four stored statistics and restarts the calculations with the next valid measurement.
-
-This allows cleaning staff to begin a new monitoring period after emptying the bin.
-
-Statistics are stored temporarily in Node-RED context and are not permanently saved.
+The dashboard reset button clears all four statistics and restarts calculations with the next valid measurement. Staff can start a new monitoring period after emptying the bin. Statistics are stored temporarily in Node-RED context.
 
 ## Two-Way Communication
 
-Arduino sends sensor measurements, LED status and active threshold settings to Node-RED through serial communication.
-
-Node-RED sends threshold adjustment commands back to Arduino through the same serial connection.
+Arduino sends sensor measurements, LED status and active thresholds to Node-RED. Node-RED sends threshold commands back through the same serial connection.
 
 ### Serial Configuration
 
@@ -343,17 +228,15 @@ Node-RED sends threshold adjustment commands back to Arduino through the same se
 | Data bits | 8 |
 | Parity | None |
 | Stop bits | 1 |
-| Message format | ASCII text |
-| Message separator | Newline |
+| Format | ASCII text |
+| Separator | Newline |
 | Measurement interval | Approximately 2 seconds |
 
 ### Arduino to Node-RED
 
-Each measurement is transmitted as a separate line of text.
-
 Example messages:
 
-```
+```text
 LED status: GREEN
 Distance: 15.00 cm
 Fullness: 29.41 % Time: 12000
@@ -367,22 +250,18 @@ Warning threshold: 50
 Full threshold: 80
 ```
 
-The timestamp in the fullness message represents the elapsed time in milliseconds since Arduino started.
+The fullness timestamp represents elapsed milliseconds since Arduino started. Serial text is transmitted as bytes; the newline separates individual messages.
 
 ### Node-RED to Arduino
 
-The dashboard sends threshold adjustment commands.
-
 Example commands:
 
-```
+```text
 WARNING:40
 FULL:75
 ```
 
-Each command ends with a newline character.
-
-Arduino validates the received values before updating its active thresholds.
+Each command ends with a newline. Arduino validates received values before changing thresholds.
 
 ### Adjustable Thresholds
 
@@ -391,45 +270,21 @@ Arduino validates the received values before updating its active thresholds.
 - Default warning threshold: 50%
 - Default full threshold: 80%
 
-The separate dashboard slider ranges prevent conflicting threshold settings.
+Separate slider ranges prevent conflicting dashboard settings.
 
-The LEDs respond according to the active thresholds:
+- Green: below warning threshold
+- Yellow: at or above warning threshold but below full threshold
+- Red: at or above full threshold
 
-- Green: below the warning threshold
-- Yellow: at or above the warning threshold but below the full threshold
-- Red: at or above the full threshold
+Arduino reports active thresholds back to the dashboard. Sliders synchronise with the reported settings, including after Arduino restarts. Thresholds return to their defaults after restart.
 
-Arduino reports its active thresholds back to the dashboard.
-
-The sliders automatically synchronise with the reported threshold values, including after an Arduino restart.
-
-Threshold settings are temporarily stored and return to their defaults when Arduino restarts.
-
-The fullness gauge uses a consistent colour to avoid misleading warnings when thresholds are adjusted.
-
-The dynamic alert and LED status display report the alert status determined by Arduino.
+The fullness gauge uses a consistent colour to avoid misleading warnings when thresholds change. The alert and LED status display follow Arduino's reported status.
 
 ## Data Validation
 
-Node-RED uses regular expressions and numerical range checks to validate incoming serial messages.
+Node-RED uses regular expressions and numerical range checks to reject invalid formats, units, out-of-range measurements and invalid statuses. Valid messages receive a topic and are routed to the appropriate widgets and statistics functions.
 
-Invalid message formats, incorrect units, out-of-range measurements and invalid status values are rejected.
-
-For example, the following message is valid:
-
-```
-LED status: GREEN
-```
-
-The following message is invalid:
-
-```
-LED status: BLUE
-```
-
-The invalid LED status was tested using a temporary inject node and did not update the dashboard.
-
-Valid messages are assigned a topic and routed to the corresponding dashboard widgets and statistics functions.
+`LED status: GREEN` is valid. `LED status: BLUE` is invalid and was tested using a temporary inject node. The invalid message did not update the dashboard.
 
 ## Running Instructions
 
@@ -438,126 +293,68 @@ Valid messages are assigned a topic and routed to the corresponding dashboard wi
 - Arduino IDE
 - Node.js and npm
 - Node-RED
-- Node-RED Dashboard 3.6.6
-- Node-RED Serial Port 2.0.3
+- node-red-dashboard 3.6.6
+- node-red-node-serialport 2.0.3
 - Adafruit DHT Sensor Library
 - Adafruit Unified Sensor Library
 
 ### 1. Arduino Setup
 
-Connect the sensors and LEDs according to the wiring documentation.
+Connect the sensors and LEDs according to the wiring documentation. Open `arduino/Trashtalk/Trashtalk.ino` in Arduino IDE. Install the required libraries using Library Manager.
 
-Open the Arduino sketch located at:
-
-`arduino/Trashtalk/Trashtalk.ino`
-
-Install the required Arduino libraries using the Arduino IDE Library Manager.
-
-Connect the Arduino UNO using a USB cable.
-
-Select Arduino UNO as the board and select the appropriate serial port.
-
-Compile and upload the sketch.
-
-Close the Arduino Serial Monitor before starting Node-RED to prevent serial port conflicts.
+Connect Arduino UNO using USB, select Arduino UNO as the board and select the correct serial port. Compile and upload the sketch. Close Serial Monitor before starting Node-RED to avoid port conflicts.
 
 ### 2. Node-RED Installation
 
-Install Node.js and npm if they are not already installed.
+Install Node.js and npm if necessary. Open Windows Command Prompt and run:
 
-Open Command Prompt and install Node-RED:
-
-```
+```cmd
 npm install -g node-red
-```
-
-Start Node-RED once to initialise its user directory:
-
-```
 node-red
 ```
 
-Stop Node-RED using Ctrl+C.
+Stop Node-RED using Ctrl+C, then run:
 
-Navigate to the Node-RED user directory on Windows:
-
-```
+```cmd
 cd %USERPROFILE%\.node-red
-```
-
-Install the required packages:
-
-```
 npm install node-red-dashboard@3.6.6
 npm install node-red-node-serialport@2.0.3
 ```
 
-The original Node-RED Dashboard package is used for compatibility with the course environment.
+The original Node-RED Dashboard package is used for course compatibility.
 
 ### 3. Import the Node-RED Flow
 
 Start Node-RED:
 
-```
+```cmd
 node-red
 ```
 
-Open the Node-RED editor in a web browser:
+Open http://localhost:1880 in a browser. Use Import to import `node-red/flows.json` into a clean workspace to avoid duplicate nodes.
 
-`http://localhost:1880`
+Configure Arduino Input with the correct serial port. The development computer uses COM3, but other computers may use a different port.
 
-Open the Import menu and select the repository file:
-
-`node-red/flows.json`
-
-Import the flow into a clean Node-RED workspace to avoid duplicate nodes.
-
-Open the Arduino Input node and configure the serial connection using the correct Arduino port.
-
-The development computer uses COM3, but this may differ on other computers.
-
-Serial communication settings:
-
-- Baud rate: 9600
-- Data bits: 8
-- Parity: None
-- Stop bits: 1
-- Input format: ASCII string
-- Message separator: newline character
-
-The Arduino Input and Arduino Output nodes must use the same serial configuration.
+Use 9600 baud, 8 data bits, no parity, 1 stop bit, ASCII string input and newline separation. Arduino Input and Arduino Output must share the same serial configuration.
 
 Click Deploy.
 
 ### 4. Open the Dashboard
 
-Open the following address:
-
-`http://localhost:1880/ui`
-
-Use the navigation menu to switch between Live Monitoring and Analytics & Controls.
-
-Keep Node-RED running and Arduino connected while using the dashboard.
+Open http://localhost:1880/ui and use the navigation menu to switch pages. Keep Node-RED running and Arduino connected.
 
 ### 5. Using TrashTalk
 
-The Live Monitoring page displays the latest sensor measurements and bin status.
-
-The dynamic alert indicates whether the bin is operating normally, approaching its fullness limit or requires emptying.
-
-The Analytics & Controls page displays fullness statistics and allows users to adjust alert thresholds.
-
-The active threshold displays confirm the settings currently used by Arduino.
-
-The Reset Statistics button clears all four statistics without restarting Arduino.
+Live Monitoring displays sensor readings and the fullness alert. Analytics & Controls displays statistics and allows threshold adjustments. Active threshold displays confirm Arduino's current settings. Reset Statistics clears all four statistics without restarting Arduino.
 
 ## Known Issues
 
 - Occasional delays between physical LED changes and dashboard updates.
 - Historical chart updates can arrive in batches.
 - Dashboard values can retain the last received measurement when new data is unavailable.
-- The redesigned dashboard and restructured Arduino sketch require final verification with live measurements.
-- Fullness and lid detection thresholds require final calibration after physical prototype construction.
+- The redesigned dashboard and restructured sketch require final live verification.
+- Fullness and lid detection require final calibration.
+- LED resistor values and the exported wiring diagram require final comparison with the physical circuit.
 - The Git development history does not span the three weeks required by the assignment.
 
 ## Sources and AI Assistance
