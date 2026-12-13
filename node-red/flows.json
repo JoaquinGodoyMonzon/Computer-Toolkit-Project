@@ -211,7 +211,7 @@
         "type": "function",
         "z": "e6287154284b1e56",
         "name": "Validate Sensor Data",
-        "func": "if (typeof msg.payload !== \"string\") {\n    return null;\n}\n\nlet line = msg.payload.trim();\n\nlet fullness = line.match(/^Fullness:\\s*(\\d+(?:\\.\\d+)?)\\s*%\\s*Time:\\s*(\\d+)$/);\n\nif (fullness) {\n    let value = Number(fullness[1]);\n    let sampleTime = Number(fullness[2]);\n\n    if (value > 100 || sampleTime > 4294967295) {\n        return null;\n    }\n\n    msg.topic = \"Fullness\";\n    msg.payload = value;\n    msg.sampleTime = sampleTime;\n\n    return msg;\n}\n\nlet rules = [\n    {topic: \"Distance\", pattern: /^Distance:\\s*(\\d+(?:\\.\\d+)?)\\s*cm$/, min: 0, max: 520},\n    {topic: \"Temperature\", pattern: /^Temperature:\\s*(-?\\d+(?:\\.\\d+)?)\\s*C$/, min: 0, max: 50},\n    {topic: \"Humidity\", pattern: /^Humidity:\\s*(\\d+(?:\\.\\d+)?)\\s*%$/, min: 0, max: 100},\n    {topic: \"Light level\", pattern: /^Light level:\\s*(\\d+)$/, min: 0, max: 1023},\n    {topic: \"Light percentage\", pattern: /^Light percentage:\\s*(\\d+(?:\\.\\d+)?)\\s*%$/, min: 0, max: 100},\n    {topic: \"Warning threshold\", pattern: /^Warning threshold:\\s*(\\d+)$/, min: 10, max: 60},\n    {topic: \"Full threshold\", pattern: /^Full threshold:\\s*(\\d+)$/, min: 65, max: 100}\n];\n\nfor (let rule of rules) {\n    let match = line.match(rule.pattern);\n\n    if (match) {\n        let value = Number(match[1]);\n\n        if (value < rule.min || value > rule.max) {\n            return null;\n        }\n\n        msg.topic = rule.topic;\n        msg.payload = value;\n\n        return msg;\n    }\n}\n\nlet statusRules = [\n    {topic: \"Lid status\", pattern: /^Lid status:\\s*(OPEN|CLOSED)$/},\n    {topic: \"Bin status\", pattern: /^Bin status:\\s*(UPRIGHT|TILTED)$/},\n    {topic: \"LED status\", pattern: /^LED status:\\s*(GREEN|YELLOW|RED)$/}\n];\n\nfor (let rule of statusRules) {\n    let match = line.match(rule.pattern);\n\n    if (match) {\n        msg.topic = rule.topic;\n        msg.payload = match[1];\n\n        return msg;\n    }\n}\n\nreturn null;",
+        "func": "\nif (typeof msg.payload !== \"string\") {\n    return null;\n}\n\nlet line = msg.payload.trim();\n\nlet fullness = line.match(/^Fullness:\\s*(\\d+(?:\\.\\d+)?)\\s*%\\s*Time:\\s*(\\d+)$/);\n\nif (fullness) {\n    let value = Number(fullness[1]);\n    let sampleTime = Number(fullness[2]);\n\n    if (value > 100 || sampleTime > 4294967295) {\n        return null;\n    }\n\n    msg.topic = \"Fullness\";\n    msg.payload = value;\n    msg.sampleTime = sampleTime;\n\n    return msg;\n}\n\nlet rules = [\n    { topic: \"Distance\", pattern: /^Distance:\\s*(\\d+(?:\\.\\d+)?)\\s*cm$/, min: 0, max: 520 },\n    { topic: \"Temperature\", pattern: /^Temperature:\\s*(-?\\d+(?:\\.\\d+)?)\\s*C$/, min: 0, max: 50 },\n    { topic: \"Humidity\", pattern: /^Humidity:\\s*(\\d+(?:\\.\\d+)?)\\s*%$/, min: 0, max: 100 },\n    { topic: \"Light level\", pattern: /^Light level:\\s*(\\d+)$/, min: 0, max: 1023 },\n    { topic: \"Light percentage\", pattern: /^Light percentage:\\s*(\\d+(?:\\.\\d+)?)\\s*%$/, min: 0, max: 100 },\n    { topic: \"Warning threshold\", pattern: /^Warning threshold:\\s*(\\d+)$/, min: 10, max: 60 },\n    { topic: \"Full threshold\", pattern: /^Full threshold:\\s*(\\d+)$/, min: 65, max: 100 }\n];\n\nfor (let rule of rules) {\n    let match = line.match(rule.pattern);\n\n    if (match) {\n        let value = Number(match[1]);\n\n        if (value < rule.min || value > rule.max) {\n            return null;\n        }\n\n        msg.topic = rule.topic;\n        msg.payload = value;\n\n        return msg;\n    }\n}\n\nlet statusRules = [\n    { topic: \"Light status\", pattern: /^Light status:\\s*(BRIGHT|DARK)$/ },\n    { topic: \"Bin status\", pattern: /^Bin status:\\s*(UPRIGHT|TILTED)$/ },\n    { topic: \"LED status\", pattern: /^LED status:\\s*(GREEN|YELLOW|RED)$/ }\n];\n\nfor (let rule of statusRules) {\n    let match = line.match(rule.pattern);\n\n    if (match) {\n        msg.topic = rule.topic;\n        msg.payload = match[1];\n\n        return msg;\n    }\n}\n\nreturn null;\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -267,7 +267,7 @@
             },
             {
                 "t": "eq",
-                "v": "Lid status",
+                "v": "Light status",
                 "vt": "str"
             },
             {
@@ -537,8 +537,8 @@
         "order": 10,
         "width": "6",
         "height": "1",
-        "name": "Lid Status Display",
-        "label": "Lid Status",
+        "name": "Light Status Display",
+        "label": "Ambient Light Status",
         "format": "{{msg.payload}}",
         "layout": "row-spread",
         "className": "",
@@ -546,7 +546,7 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 890,
+        "x": 900,
         "y": 740,
         "wires": []
     },
@@ -961,7 +961,7 @@
         ]
     },
     {
-        "id": "e8793d29b7b2ad70",
+        "id": "79efac8b60dbde30",
         "type": "global-config",
         "env": [],
         "modules": {

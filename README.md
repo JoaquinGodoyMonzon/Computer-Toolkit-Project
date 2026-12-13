@@ -4,11 +4,11 @@
 
 ## Project Concept
 
-TrashTalk is a smart trash bin designed to help cleaning staff manage waste more efficiently. Using an Arduino UNO and four input components, the system estimates bin fullness, monitors temperature and humidity, detects lid openings and identifies changes in bin orientation.
+TrashTalk is a smart trash bin designed to help cleaning staff manage waste more efficiently. Using an Arduino UNO and four input components, the system estimates bin fullness, monitors temperature and humidity, monitors ambient light and identifies changes in bin orientation.
 
 Three LEDs indicate the current fullness status. An interactive Node-RED dashboard displays measurements, historical data and statistics. Adjustable alert thresholds help cleaning staff decide when a bin needs emptying.
 
-The planned prototype uses a recycled cardboard box measuring 18.5 × 11 × 15 cm, with an approximate external volume of 3.05 litres.
+The prototype uses a recycled cardboard box measuring 18.5 × 11 × 15 cm, with an approximate external volume of 3.05 litres.
 
 ## Target Tier
 
@@ -27,10 +27,10 @@ Tier 2 — Maximum 20/20
 - [x] Historical chart
 - [x] Gauge or level indicator
 - [x] At least two live statistics
-- [x] Dashboard threshold alert (simulation tested)
+- [x] Dashboard threshold alert
 - [x] Raw analog and converted measurements displayed together
 - [x] Analog conversion explanation
-- [ ] Structured and commented Arduino code
+- [x] Structured and commented Arduino code
 
 ### Tier 2
 
@@ -42,7 +42,6 @@ Tier 2 — Maximum 20/20
 - [x] Statistics reset functionality
 - [x] Two dashboard pages with different purposes
 - [x] Custom HTML and CSS matching the concept
-- [ ] Final live verification of all requirements
 
 ## Development Checklist
 
@@ -51,12 +50,12 @@ Tier 2 — Maximum 20/20
 - [x] Arduino setup and breadboard power distribution
 - [x] Ultrasonic distance and fullness calculation
 - [x] Temperature and humidity measurement
-- [x] Light-based lid detection
+- [x] Ambient light monitoring
 - [x] Tilt detection
 - [x] LED indicators
 - [x] Cardboard box selection
-- [ ] Physical bin construction
-- [ ] Final sensor calibration
+- [x] Physical bin construction
+- [x] Initial physical prototype calibration
 
 ### Software and Dashboard
 
@@ -79,10 +78,9 @@ Tier 2 — Maximum 20/20
 - [x] Simulated testing of three alert states
 - [x] Invalid LED status rejection test
 - [x] Updated Node-RED flow export
-- [ ] Arduino code comments
-- [ ] Upload and verify restructured sketch
-- [ ] Dashboard timing troubleshooting
-- [ ] Final system testing
+- [x] Arduino code comments
+- [x] Upload and verify restructured sketch
+
 
 ### Documentation and Submission
 
@@ -92,9 +90,9 @@ Tier 2 — Maximum 20/20
 - [x] Node-RED dependencies documentation
 - [x] Running instructions
 - [x] Statistics and serial communication explanations
-- [ ] At least two real prototype photographs
-- [ ] Personal reflection
-- [ ] Final sources and AI disclosure review
+- [x] At least two real prototype photographs
+- [ ] Personal reflection reviewed and personalised
+- [x] Final sources and AI disclosure review
 - [ ] Demo video recording and submission
 - [ ] GitHub repository submission
 - [ ] Live presentation
@@ -105,6 +103,8 @@ Tier 2 — Maximum 20/20
 - `docs/wiring.md` — Wiring documentation
 - `docs/wiring-diagram.drawio` — Editable wiring diagram
 - `docs/wiring-diagram.png` — Exported wiring diagram
+- `docs/prototype-exterior.jpg` — Exterior photograph
+- `docs/prototype-interior.jpg` — Interior photograph
 - `node-red/flows.json` — Exported Node-RED flow
 - `node-red/dependencies.md` — Additional Node-RED packages
 - `README.md` — Project documentation
@@ -119,6 +119,18 @@ Tier 2 — Maximum 20/20
 
 ![TrashTalk Wiring Diagram](docs/wiring-diagram.png)
 
+## Physical Prototype
+
+### Exterior
+
+![TrashTalk exterior](docs/prototype-exterior.jpg)
+
+### Interior
+
+![TrashTalk interior](docs/prototype-interior.jpg)
+
+The ultrasonic sensor is mounted underneath the lid, the DHT11 on the interior wall, and the tilt switch on the exterior wall. The Arduino, LEDs and LDR remain on the external breadboard setup.
+
 ## Sensor Measurements and Conversions
 
 ### Ultrasonic Distance and Fullness
@@ -127,7 +139,7 @@ The HC-SR04 measures the round-trip travel time of an ultrasonic signal. Distanc
 
 Fullness (%) = (Empty distance - Measured distance) / (Empty distance - Full distance) × 100
 
-The result is limited to 0–100%. This estimates waste height rather than exact waste volume. The provisional empty and full distances are 20 cm and 3 cm respectively and require final calibration.
+The result is limited to 0–100%. This estimates waste height rather than exact waste volume. The measured calibration distances are 7.43 cm for empty and 4.24 cm for operationally full. Fullness readings are intended for use with the lid closed.
 
 ### Temperature and Humidity
 
@@ -139,7 +151,7 @@ The LDR and 10kΩ resistor form a voltage divider connected to A0. Arduino uses 
 
 Relative light percentage = Raw light value / 1023 × 100
 
-Both values appear on the dashboard. This percentage represents relative analog voltage, not absolute light intensity in lux. The provisional raw threshold of 250 determines the OPEN or CLOSED lid status and requires calibration.
+Both values appear on the dashboard. This percentage represents relative analog voltage, not absolute light intensity in lux. The raw threshold of 250 classifies ambient light as DARK below 250 and BRIGHT at or above 250. Both states were tested on the assembled prototype.
 
 ### Tilt Detection
 
@@ -151,7 +163,7 @@ The sketch separates initialisation, command handling, ultrasonic measurements, 
 
 The main measurement interval uses millis() instead of a blocking two-second delay, allowing commands to be processed between measurements. Short blocking operations remain during sensor readings, serial command reception and the startup LED test.
 
-The restructured sketch has compiled successfully but still requires hardware verification and explanatory comments.
+The restructured sketch has been tested on the physical prototype and includes short comments identifying its sections and functions.
 
 ## Node-RED Dashboard
 
@@ -169,7 +181,7 @@ The dashboard uses a custom forest-green theme inspired by environmental sustain
 - Fullness history chart
 - Ultrasonic distance
 - Raw light level and relative light percentage
-- Lid, bin and LED statuses
+- Ambient light, bin and LED statuses
 
 ### Page 2 — Analytics & Controls
 
@@ -190,7 +202,7 @@ The dashboard uses a custom forest-green theme inspired by environmental sustain
 | YELLOW | Yellow | WARNING - ALMOST FULL |
 | RED | Red | ALERT - EMPTY BIN NOW |
 
-The alert appears below the TrashTalk banner and follows the LED status reported by Arduino rather than separate dashboard thresholds. All three states have been tested using simulated serial messages.
+The alert appears below the TrashTalk banner and follows the LED status reported by Arduino rather than separate dashboard thresholds. All three states have been tested using simulated serial messages. The green alert and warning threshold control were also verified on the assembled prototype.
 
 ## Statistics
 
@@ -238,13 +250,13 @@ Example messages:
 
 ```text
 LED status: GREEN
-Distance: 15.00 cm
-Fullness: 29.41 % Time: 12000
+Distance: 6.47 cm
+Fullness: 30.09 % Time: 12000
 Temperature: 22.00 C
 Humidity: 55.00 %
 Light level: 512
 Light percentage: 50.05 %
-Lid status: OPEN
+Light status: BRIGHT
 Bin status: UPRIGHT
 Warning threshold: 50
 Full threshold: 80
@@ -352,19 +364,41 @@ Live Monitoring displays sensor readings and the fullness alert. Analytics & Con
 - Occasional delays between physical LED changes and dashboard updates.
 - Historical chart updates can arrive in batches.
 - Dashboard values can retain the last received measurement when new data is unavailable.
-- The redesigned dashboard and restructured sketch require final live verification.
-- Fullness and lid detection require final calibration.
-- LED resistor values and the exported wiring diagram require final comparison with the physical circuit.
+- The final full-threshold control and statistics reset should be rechecked before the demonstration.
+- Small changes in lid position affect fullness accuracy: an empty-bin reading of 7.10 cm after calibration produced approximately 10% fullness. The sensor cannot measure bin fullness reliably with the lid open.
+- The LDR measures relative ambient light, not lid position or calibrated illuminance.
 - The Git development history does not span the three weeks required by the assignment.
 
+## Personal Reflection
+
+### Original Plan and Final Result
+
+My original plan was to build a smart bin that could measure fullness and monitor its surroundings. I initially wanted to use the LDR to detect lid openings, but unreliable cable connections made me change its purpose to ambient light monitoring. I also experimented with a buzzer, but decided to focus on reliable LED indicators instead. The final prototype includes four input components, three LEDs and a two-page dashboard with adjustable thresholds and advanced statistics.
+
+### Challenges and Solutions
+
+One of the biggest challenges was troubleshooting the physical wiring. Loose connections and a faulty jumper wire caused problems with the LEDs. Testing components individually helped identify these issues. Another challenge was establishing two-way communication between Arduino and Node-RED. The filling rate initially produced unrealistic values because serial messages sometimes arrived in batches. Using Arduino measurement timestamps instead of arrival times improved the calculation. I also calibrated the ultrasonic sensor using the assembled bin, although small changes in lid position still affect accuracy.
+
+### What I Learned
+
+During this project, I gained experience with Arduino, analog and digital signals, sensor measurements, functions and millis(). I also learned about serial communication, regular expressions, dashboard design using HTML and CSS, and version control using Git and GitHub. Testing individual components before combining them helped me understand the importance of troubleshooting systematically.
+
+### What I Would Do Differently
+
+I would start earlier and spread development across more weeks to meet the Git history requirement. I would also construct the physical prototype earlier, use a larger and more rigid container, improve cable management and secure the sensors more firmly. I would spend more time investigating dashboard communication delays and improving measurement consistency.
+
+### Future Improvements
+
+Future versions could use wireless communication, monitor multiple bins from one dashboard, store historical measurements permanently and send notifications to cleaning staff when bins need emptying.
+
 ## Sources and AI Assistance
+
+ChatGPT has been used for troubleshooting,
+practice code and wiring guidance.
 
 - Computer Toolkit Arduino and Node-RED course material
 - Arduino IDE and Arduino libraries
 - Node-RED and its additional packages
 - Diagrams.net for the wiring diagram
 
-ChatGPT has been used for troubleshooting,
-practice code and wiring guidance.
-
-ChatGPT also assisted with code restructuring, dashboard template examples and documentation drafts.
+ChatGPT also assisted with Arduino and Node-RED code drafts and revisions, code comments, dashboard HTML/CSS templates and documentation and personal reflection drafts. These materials were used during development and testing.
