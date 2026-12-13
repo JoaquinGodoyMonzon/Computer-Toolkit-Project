@@ -91,11 +91,14 @@ Tier 2 — Maximum 20/20
 - [x] Running instructions
 - [x] Statistics and serial communication explanations
 - [x] At least two real prototype photographs
-- [ ] Personal reflection reviewed and personalised
 - [x] Final sources and AI disclosure review
-- [ ] Demo video recording and submission
-- [ ] GitHub repository submission
-- [ ] Live presentation
+
+## Demo Video
+
+The demonstration video presents the working TrashTalk prototype, sensor measurements, LED indicators, live Node-RED dashboard, statistics and adjustable alert thresholds.
+
+[Watch the TrashTalk Demo Video on YouTube](https://youtu.be/rNE3RiCB0y4)
+
 
 ## Repository Structure
 
@@ -401,4 +404,4 @@ practice code and wiring guidance.
 - Node-RED and its additional packages
 - Diagrams.net for the wiring diagram
 
-ChatGPT also assisted with Arduino and Node-RED code drafts and revisions, code comments, dashboard HTML/CSS templates and documentation and personal reflection drafts. These materials were used during development and testing.
+ChatGPT also assisted with Arduino and Node-RED code drafts and revisions, dashboard HTML/CSS templates and documentation. These materials were used during development and testing.
